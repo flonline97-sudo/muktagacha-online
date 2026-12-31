@@ -6,62 +6,30 @@
   <title>মুক্তাগাছা অনলাইন | মিলিনিয়াম কম্পিউটার এন্ড নেটওয়ার্কিং</title>
   <style>
     :root {
-      --bg1: #094c30;
-      --bg2: #052e1d;
-      --card: rgba(255, 255, 255, 0.08);
-      --accent: #22c55e;
-      --accent-dark: #052e16;
-      --wa: #25d366;
-      --bkash: #e2136e;
-      --nagad: #f6921e;
-      --text: #f0fdf4;
-      --muted: #bbf7d0;
+      --bg1: #094c30; --bg2: #052e1d; --card: rgba(255, 255, 255, 0.08);
+      --accent: #22c55e; --accent-dark: #052e16; --wa: #25d366;
+      --bkash: #e2136e; --nagad: #f6921e; --text: #f0fdf4; --muted: #bbf7d0;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, var(--bg1), var(--bg2));
-      color: var(--text);
-    }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px 14px; background: rgba(5, 46, 29, 0.96);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: linear-gradient(180deg, var(--bg1), var(--bg2)); color: var(--text); }
+    header { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: rgba(5, 46, 29, 0.96); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
-      background: #16a34a; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: .88rem;
-    }
+    .logo { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; background: #16a34a; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: .88rem; }
     .brand-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: .75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .call-top {
-      background: var(--accent); color: var(--accent-dark); text-decoration: none;
-      padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: .85rem; white-space: nowrap;
-    }
+    .call-top { background: var(--accent); color: var(--accent-dark); text-decoration: none; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: .85rem; white-space: nowrap; }
     main { max-width: 960px; margin: 0 auto; padding: 22px 16px 60px; }
     .hero { text-align: center; margin-bottom: 20px; }
     h1 { margin: 0 0 8px; font-size: 1.75rem; }
     h1 span { color: #4ade80; }
     p.lead { margin: 0; color: var(--muted); font-size: .95rem; }
-    .card {
-      background: var(--card); border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 16px; padding: 20px; margin-bottom: 18px;
-    }
+    .card { background: var(--card); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
     h2 { margin: 0 0 14px; font-size: 1.2rem; color: #4ade80; }
     .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .pkg {
-      background: rgba(5, 46, 29, 0.62); border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-    }
+    .pkg { background: rgba(5, 46, 29, 0.62); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .pkg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .pkg h3 { margin: 0; color: #4ade80; font-size: 1.05rem; }
-    .tag {
-      background: rgba(74, 222, 128, 0.18); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.4);
-      padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 700;
-    }
+    .tag { background: rgba(74, 222, 128, 0.18); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.4); padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 700; }
     .speed-sub { color: var(--muted); font-size: .84rem; margin-top: 8px; }
     .speed { font-size: 1.6rem; font-weight: 800; color: #fff; }
     .price { font-size: 1.12rem; font-weight: 800; color: #4ade80; margin: 4px 0 10px; }
@@ -69,31 +37,22 @@
     .features li::before { content: "✓ "; color: #4ade80; font-weight: 700; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     label { display: block; margin: 10px 0 5px; font-size: .9rem; color: var(--muted); }
-    input, select, textarea {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(5, 46, 29, 0.9); color: #fff; font-size: .96rem;
-    }
-    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 16px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; width: 100%;
-      padding: 12px 14px; border-radius: 12px; font-weight: 700; font-size: .95rem; text-decoration: none; border: 0; cursor: pointer;
-    }
+    input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(5, 46, 29, 0.9); color: #fff; font-size: .96rem; }
+    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 12px 14px; border-radius: 12px; font-weight: 700; font-size: .95rem; text-decoration: none; border: 0; cursor: pointer; }
     .btn-primary { background: var(--accent); color: var(--accent-dark); }
     .btn-wa { background: var(--wa); color: #052e16; }
     .btn-bkash { background: var(--bkash); color: #fff; }
     .btn-nagad { background: var(--nagad); color: #1f1200; }
     .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
     #formStatus { margin-top: 12px; font-size: .95rem; font-weight: 600; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-    .modal.open { display: flex; }
-    .modal-card { width: 100%; max-width: 460px; background: #073b25; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 20px; }
-    .pay-box {
-      background: rgba(5, 46, 29, 0.72); border: 1px solid rgba(255,255,255,.15);
-      border-radius: 12px; padding: 12px; margin-bottom: 10px;
-    }
-    .pay-title { font-weight: 700; margin-bottom: 4px; }
-    .pay-num { font-size: 1.15rem; font-weight: 800; letter-spacing: .5px; }
-    .copy-note { font-size: .85rem; color: #86efac; min-height: 20px; margin-top: 6px; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .modal-card { width: 100%; max-width: 460px; background: #073b25; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; padding: 20px; }
+    .pay-choice { width: 100%; text-align: left; background: rgba(5, 46, 29, 0.8); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 14px; margin-bottom: 10px; color: #fff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .pay-choice:hover { border-color: #4ade80; }
+    .pay-label { font-weight: 800; font-size: 1rem; }
+    .pay-num { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .copy-note { font-size: .86rem; color: #86efac; min-height: 22px; margin: 8px 0; }
   </style>
 </head>
 <body>
@@ -285,26 +244,26 @@
     </section>
   </main>
 
-  <div class="modal" id="sendMoneyModal">
+  <div class="modal" id="sendMoneyModal" onclick="if(event.target===this)closeSendMoneyModal()">
     <div class="modal-card">
-      <h2 style="margin:0 0 8px">সেন্ড মানি অপশন</h2>
-      <p id="selectedPkgInfo" style="margin:0 0 12px;color:#bbf7d0;font-size:.95rem;"></p>
+      <h2 style="margin:0 0 6px">পার্সোনাল সেন্ড মানি নম্বর বেছে নিন</h2>
+      <p id="selectedPkgInfo" style="margin:0 0 14px;color:#bbf7d0;font-size:.95rem;"></p>
 
-      <div class="pay-box">
-        <div class="pay-title" style="color:#ff66a8">বিকাশ পার্সোনাল (Send Money)</div>
-        <div class="pay-num" id="bkashNumText">01821265004</div>
-        <div class="actions" style="margin-top:8px">
-          <button type="button" class="btn btn-bkash" onclick="copyAndOpen('bkash')">বিকাশ নম্বর কপি / অ্যাপ</button>
+      <button type="button" class="pay-choice" style="border-color:rgba(226,19,110,.65)" onclick="selectWallet('bkash')">
+        <div>
+          <div class="pay-label" style="color:#ff66a8">বিকাশ পার্সোনাল (Send Money)</div>
+          <div class="pay-num">01821265004</div>
         </div>
-      </div>
+        <span class="btn btn-bkash" style="width:auto;padding:8px 12px;font-size:.85rem">বিকাশ খুলুন</span>
+      </button>
 
-      <div class="pay-box">
-        <div class="pay-title" style="color:#ffb35c">নগদ পার্সোনাল (Send Money)</div>
-        <div class="pay-num" id="nagadNumText">01335351980</div>
-        <div class="actions" style="margin-top:8px">
-          <button type="button" class="btn btn-nagad" onclick="copyAndOpen('nagad')">নগদ নম্বর কপি / অ্যাপ</button>
+      <button type="button" class="pay-choice" style="border-color:rgba(246,146,30,.65)" onclick="selectWallet('nagad')">
+        <div>
+          <div class="pay-label" style="color:#ffb35c">নগদ পার্সোনাল (Send Money)</div>
+          <div class="pay-num">01946880721</div>
         </div>
-      </div>
+        <span class="btn btn-nagad" style="width:auto;padding:8px 12px;font-size:.85rem">নগদ খুলুন</span>
+      </button>
 
       <div class="copy-note" id="copyStatus"></div>
 
@@ -320,7 +279,7 @@
     const ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
     const WA_NUM = "8801821265004";
     const BKASH_PERSONAL = "01821265004";
-    const NAGAD_PERSONAL = "01335351980";
+    const NAGAD_PERSONAL = "01946880721";
 
     let currentPkg = "";
     let currentAmount = 0;
@@ -328,27 +287,34 @@
     function openSendMoneyModal(pkgName, amount) {
       currentPkg = pkgName;
       currentAmount = amount;
-      document.getElementById("selectedPkgInfo").textContent = `${pkgName} — ৳${amount} / month (Send Money)`;
-      document.getElementById("copyStatus").textContent = "";
+      document.getElementById("selectedPkgInfo").textContent = `${pkgName} — ৳${amount} / month`;
+      document.getElementById("copyStatus").textContent = "যেকোনো একটা নম্বরে চাপ দিলে কপি হয়ে অ্যাপ খুলবে।";
       const waText = encodeURIComponent(`মুক্তাগাছা অনলাইন — সেন্ড মানি কনফার্মেশন\nপ্যাকেজ: ${pkgName}\nপরিমাণ: ৳${amount}\nTxID: `);
       document.getElementById("payWaBtn").href = `https://wa.me/${WA_NUM}?text=${waText}`;
-      document.getElementById("sendMoneyModal").classList.add("open");
+      document.getElementById("sendMoneyModal").style.display = "flex";
     }
 
     function closeSendMoneyModal() {
-      document.getElementById("sendMoneyModal").classList.remove("open");
+      document.getElementById("sendMoneyModal").style.display = "none";
     }
 
-    async function copyAndOpen(provider) {
-      const number = provider === "bkash" ? BKASH_PERSONAL : NAGAD_PERSONAL;
-      const label = provider === "bkash" ? "বিকাশ পার্সোনাল" : "নগদ পার্সোনাল";
+    async function selectWallet(provider) {
+      const isBkash = provider === "bkash";
+      const number = isBkash ? BKASH_PERSONAL : NAGAD_PERSONAL;
+      const label = isBkash ? "বিকাশ পার্সোনাল" : "নগদ পার্সোনাল";
+      const scheme = isBkash ? "bkash://" : "nagad://";
+
       try {
         await navigator.clipboard.writeText(number);
-        document.getElementById("copyStatus").textContent = `${label} নম্বর (${number}) কপি হয়েছে। ৳${currentAmount} সেন্ড মানি করুন।`;
+        document.getElementById("copyStatus").textContent = `${label} (${number}) কপি হয়েছে। ৳${currentAmount} সেন্ড মানি করুন।`;
       } catch {
-        document.getElementById("copyStatus").textContent = `নম্বর: ${number} — ৳${currentAmount} সেন্ড মানি করুন।`;
+        document.getElementById("copyStatus").textContent = `${label}: ${number} — ৳${currentAmount} সেন্ড মানি করুন।`;
       }
-      window.location.href = provider === "bkash" ? "bkash://" : "nagad://";
+
+      const waText = encodeURIComponent(`মুক্তাগাছা অনলাইন — ${label} (${number}) সেন্ড মানি\nপ্যাকেজ: ${currentPkg}\nপরিমাণ: ৳${currentAmount}\nTxID: `);
+      document.getElementById("payWaBtn").href = `https://wa.me/${WA_NUM}?text=${waText}`;
+
+      window.location.href = scheme;
     }
 
     function getSummary() {
@@ -368,4 +334,36 @@
     }
 
     ["name", "phone", "bill", "address", "issue", "msg"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", update
+      document.getElementById(id).addEventListener("input", updateWA);
+      document.getElementById(id).addEventListener("change", updateWA);
+    });
+    updateWA();
+
+    async function sendMail(subject, message) {
+      if (ACCESS_KEY && !ACCESS_KEY.includes("YOUR_")) {
+        try {
+          const r = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ access_key: ACCESS_KEY, subject, replyto: EMAIL, message })
+          });
+          const d = await r.json();
+          if (d.success) return true;
+        } catch {}
+      }
+      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
+      return false;
+    }
+
+    document.getElementById("supportForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      updateWA();
+      const status = document.getElementById("formStatus");
+      status.textContent = "পাঠানো হচ্ছে...";
+      const ok = await sendMail("মুক্তাগাছা অনলাইন — " + document.getElementById("issue").value, getSummary());
+      status.textContent = ok ? "ইমেলে পাঠানো হয়েছে।" : "ইমেইল অ্যাপ খোলা হয়েছে।";
+      if (ok) { this.reset(); updateWA(); }
+    });
+  </script>
+</body>
+</html>
