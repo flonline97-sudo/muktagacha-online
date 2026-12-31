@@ -247,7 +247,18 @@
   <div class="modal" id="sendMoneyModal" onclick="if(event.target===this)closeSendMoneyModal()">
     <div class="modal-card">
       <h2 style="margin:0 0 6px">পার্সোনাল সেন্ড মানি নম্বর বেছে নিন</h2>
-      <p id="selectedPkgInfo" style="margin:0 0 14px;color:#bbf7d0;font-size:.95rem;"></p>
+      <p id="selectedPkgInfo" style="margin:0 0 12px;color:#bbf7d0;font-size:.95rem;"></p>
+
+      <div class="grid-2" style="margin-bottom:10px">
+        <div>
+          <label for="lastFourDigits">লাস্ট ৪ ডিজিট *</label>
+          <input id="lastFourDigits" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="যেমন: 5004" />
+        </div>
+        <div>
+          <label for="payUserId">ইউজার আইডি *</label>
+          <input id="payUserId" placeholder="যেমন: ms001" />
+        </div>
+      </div>
 
       <button type="button" class="pay-choice" style="border-color:rgba(226,19,110,.65)" onclick="selectWallet('bkash')">
         <div>
@@ -268,7 +279,7 @@
       <div class="copy-note" id="copyStatus"></div>
 
       <div class="actions">
-        <a id="payWaBtn" class="btn btn-wa" href="https://wa.me/8801821265004" target="_blank" rel="noopener">WhatsApp-এ TxID পাঠান</a>
+        <a id="payWaBtn" class="btn btn-wa" href="https://wa.me/8801821265004" target="_blank" rel="noopener">WhatsApp-এ তথ্য পাঠান</a>
         <button type="button" class="btn btn-ghost" onclick="closeSendMoneyModal()">বন্ধ</button>
       </div>
     </div>
@@ -283,14 +294,33 @@
 
     let currentPkg = "";
     let currentAmount = 0;
+    let currentWalletLabel = "বিকাশ পার্সোনাল";
+    let currentWalletNum = BKASH_PERSONAL;
+
+    function syncPayWhatsApp() {
+      const last4 = document.getElementById("lastFourDigits").value.trim() || "-";
+      const userId = document.getElementById("payUserId").value.trim() || document.getElementById("bill").value.trim() || "-";
+      const waText = encodeURIComponent(
+        `মুক্তাগাছা অনলাইন — সেন্ড মানি কনফার্মেশন\n` +
+        `প্যাকেজ: ${currentPkg}\n` +
+        `পরিমাণ: ৳${currentAmount}\n` +
+        `মাধ্যম: ${currentWalletLabel} (${currentWalletNum})\n` +
+        `লাস্ট ৪ ডিজিট: ${last4}\n` +
+        `ইউজার আইডি: ${userId}`
+      );
+      document.getElementById("payWaBtn").href = `https://wa.me/${WA_NUM}?text=${waText}`;
+    }
 
     function openSendMoneyModal(pkgName, amount) {
       currentPkg = pkgName;
       currentAmount = amount;
       document.getElementById("selectedPkgInfo").textContent = `${pkgName} — ৳${amount} / month`;
-      document.getElementById("copyStatus").textContent = "যেকোনো একটা নম্বরে চাপ দিলে কপি হয়ে অ্যাপ খুলবে।";
-      const waText = encodeURIComponent(`মুক্তাগাছা অনলাইন — সেন্ড মানি কনফার্মেশন\nপ্যাকেজ: ${pkgName}\nপরিমাণ: ৳${amount}\nTxID: `);
-      document.getElementById("payWaBtn").href = `https://wa.me/${WA_NUM}?text=${waText}`;
+      const existingUserId = document.getElementById("bill").value.trim();
+      if (existingUserId && !document.getElementById("payUserId").value.trim()) {
+        document.getElementById("payUserId").value = existingUserId;
+      }
+      document.getElementById("copyStatus").textContent = "লাস্ট ৪ ডিজিট ও ইউজার আইডি লিখে যেকোনো একটা নম্বরে চাপ দিন।";
+      syncPayWhatsApp();
       document.getElementById("sendMoneyModal").style.display = "flex";
     }
 
@@ -300,29 +330,31 @@
 
     async function selectWallet(provider) {
       const isBkash = provider === "bkash";
-      const number = isBkash ? BKASH_PERSONAL : NAGAD_PERSONAL;
-      const label = isBkash ? "বিকাশ পার্সোনাল" : "নগদ পার্সোনাল";
+      currentWalletNum = isBkash ? BKASH_PERSONAL : NAGAD_PERSONAL;
+      currentWalletLabel = isBkash ? "বিকাশ পার্সোনাল" : "নগদ পার্সোনাল";
       const scheme = isBkash ? "bkash://" : "nagad://";
 
       try {
-        await navigator.clipboard.writeText(number);
-        document.getElementById("copyStatus").textContent = `${label} (${number}) কপি হয়েছে। ৳${currentAmount} সেন্ড মানি করুন।`;
+        await navigator.clipboard.writeText(currentWalletNum);
+        document.getElementById("copyStatus").textContent = `${currentWalletLabel} (${currentWalletNum}) কপি হয়েছে। ৳${currentAmount} সেন্ড মানি করুন।`;
       } catch {
-        document.getElementById("copyStatus").textContent = `${label}: ${number} — ৳${currentAmount} সেন্ড মানি করুন।`;
+        document.getElementById("copyStatus").textContent = `${currentWalletLabel}: ${currentWalletNum} — ৳${currentAmount} সেন্ড মানি করুন।`;
       }
 
-      const waText = encodeURIComponent(`মুক্তাগাছা অনলাইন — ${label} (${number}) সেন্ড মানি\nপ্যাকেজ: ${currentPkg}\nপরিমাণ: ৳${currentAmount}\nTxID: `);
-      document.getElementById("payWaBtn").href = `https://wa.me/${WA_NUM}?text=${waText}`;
-
+      syncPayWhatsApp();
       window.location.href = scheme;
     }
+
+    ["lastFourDigits", "payUserId"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", syncPayWhatsApp);
+    });
 
     function getSummary() {
       return [
         "মুক্তাগাছা অনলাইন — অভিযোগ ও সাপোর্ট",
         "নাম: " + (document.getElementById("name").value.trim() || "-"),
         "ফোন: " + (document.getElementById("phone").value.trim() || "-"),
-        "বিল/আইডি: " + (document.getElementById("bill").value.trim() || "-"),
+        "বিল/ইউজার আইডি: " + (document.getElementById("bill").value.trim() || "-"),
         "ঠিকানা: " + (document.getElementById("address").value.trim() || "-"),
         "অভিযোগ/রিকোয়েস্ট: " + document.getElementById("issue").value,
         "বিস্তারিত: " + (document.getElementById("msg").value.trim() || "-")
