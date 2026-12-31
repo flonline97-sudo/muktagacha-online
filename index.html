@@ -12,6 +12,8 @@
       --accent: #22c55e;
       --accent-dark: #052e16;
       --wa: #25d366;
+      --bkash: #e2136e;
+      --nagad: #f6921e;
       --text: #f0fdf4;
       --muted: #bbf7d0;
     }
@@ -71,18 +73,27 @@
       width: 100%; padding: 11px 12px; border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(5, 46, 29, 0.9); color: #fff; font-size: .96rem;
     }
-    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 16px; }
+    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 16px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; width: 100%;
-      padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: .96rem; text-decoration: none; border: 0; cursor: pointer;
+      padding: 12px 14px; border-radius: 12px; font-weight: 700; font-size: .95rem; text-decoration: none; border: 0; cursor: pointer;
     }
     .btn-primary { background: var(--accent); color: var(--accent-dark); }
     .btn-wa { background: var(--wa); color: #052e16; }
+    .btn-bkash { background: var(--bkash); color: #fff; }
+    .btn-nagad { background: var(--nagad); color: #1f1200; }
     .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
     #formStatus { margin-top: 12px; font-size: .95rem; font-weight: 600; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal.open { display: flex; }
-    .modal-card { width: 100%; max-width: 440px; background: #073b25; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 20px; }
+    .modal-card { width: 100%; max-width: 460px; background: #073b25; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 20px; }
+    .pay-box {
+      background: rgba(5, 46, 29, 0.72); border: 1px solid rgba(255,255,255,.15);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .pay-title { font-weight: 700; margin-bottom: 4px; }
+    .pay-num { font-size: 1.15rem; font-weight: 800; letter-spacing: .5px; }
+    .copy-note { font-size: .85rem; color: #86efac; min-height: 20px; margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -120,7 +131,7 @@
               <li>24/7 Customer Support</li>
             </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('MINI PACK (26 Mbps - ৳525/month)')">Get Now</button>
+          <button class="btn btn-primary" type="button" onclick="openSendMoneyModal('MINI PACK', 525)">Get Now</button>
         </div>
 
         <div class="pkg">
@@ -140,7 +151,7 @@
               <li>24/7 Customer Support</li>
             </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('STUDENT EXPRESS (41 Mbps - ৳630/month)')">Get Now</button>
+          <button class="btn btn-primary" type="button" onclick="openSendMoneyModal('STUDENT EXPRESS', 630)">Get Now</button>
         </div>
 
         <div class="pkg">
@@ -160,7 +171,7 @@
               <li>24/7 Customer Support</li>
             </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('FAMILY TIME (61 Mbps - ৳840/month)')">Get Now</button>
+          <button class="btn btn-primary" type="button" onclick="openSendMoneyModal('FAMILY TIME', 840)">Get Now</button>
         </div>
 
         <div class="pkg">
@@ -180,7 +191,7 @@
               <li>24/7 Customer Support</li>
             </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('SPEED MASTER (101 Mbps - ৳1,050/month)')">Get Now</button>
+          <button class="btn btn-primary" type="button" onclick="openSendMoneyModal('SPEED MASTER', 1050)">Get Now</button>
         </div>
 
         <div class="pkg">
@@ -200,7 +211,7 @@
               <li>24/7 Customer Support</li>
             </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('POWER PLAY (141 Mbps - ৳1,575/month)')">Get Now</button>
+          <button class="btn btn-primary" type="button" onclick="openSendMoneyModal('POWER PLAY', 1575)">Get Now</button>
         </div>
 
         <div class="pkg">
@@ -220,13 +231,13 @@
               <li>24/7 Customer Support</li>
             </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('BUSINESS PRO (201 Mbps - ৳2,100/month)')">Get Now</button>
+          <button class="btn btn-primary" type="button" onclick="openSendMoneyModal('BUSINESS PRO', 2100)">Get Now</button>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2>বিল, অভিযোগ ও সাপোর্ট ফর্ম</h2>
+      <h2>অভিযোগ ও সাপোর্ট ফর্ম</h2>
       <form id="supportForm">
         <div class="grid-2">
           <div>
@@ -248,32 +259,23 @@
             <input id="address" required placeholder="শ্রীপুর / মুক্তাগাছা" />
           </div>
         </div>
-        <div class="grid-2">
-          <div>
-            <label for="pkgSelect">প্যাকেজ</label>
-            <select id="pkgSelect">
-              <option value="MINI PACK (26 Mbps - ৳525/month)">MINI PACK — ৳525/month</option>
-              <option value="STUDENT EXPRESS (41 Mbps - ৳630/month)">STUDENT EXPRESS — ৳630/month</option>
-              <option value="FAMILY TIME (61 Mbps - ৳840/month)">FAMILY TIME — ৳840/month</option>
-              <option value="SPEED MASTER (101 Mbps - ৳1,050/month)">SPEED MASTER — ৳1,050/month</option>
-              <option value="POWER PLAY (141 Mbps - ৳1,575/month)">POWER PLAY — ৳1,575/month</option>
-              <option value="BUSINESS PRO (201 Mbps - ৳2,100/month)">BUSINESS PRO — ৳2,100/month</option>
-            </select>
-          </div>
-          <div>
-            <label for="issue">অভিযোগ / রিকোয়েস্ট</label>
-            <select id="issue">
-              <option value="লাইন ডাউন">লাইন ডাউন</option>
-              <option value="স্লো স্পিড">স্লো স্পিড</option>
-              <option value="ONU / রাউটার সমস্যা">ONU / রাউটার সমস্যা</option>
-              <option value="বিল / বকেয়া">বিল / বকেয়া</option>
-              <option value="নতুন সংযোগ">নতুন সংযোগ</option>
-              <option value="প্যাকেজ পরিবর্তন">প্যাকেজ পরিবর্তন</option>
-            </select>
-          </div>
+        <div>
+          <label for="issue">অভিযোগ / রিকোয়েস্ট *</label>
+          <select id="issue">
+            <option value="স্লো স্পিড">স্লো স্পিড</option>
+            <option value="ONU-তে লাল বাতি কিনা">ONU-তে লাল বাতি কিনা</option>
+            <option value="রাউটারে লাল বাতি কিনা">রাউটারে লাল বাতি কিনা</option>
+            <option value="নতুন সংযোগ">নতুন সংযোগ</option>
+            <option value="প্যাকেজ পরিবর্তন">প্যাকেজ পরিবর্তন</option>
+            <option value="লাইন ডাউন / সংযোগ বিচ্ছিন্ন">লাইন ডাউন / সংযোগ বিচ্ছিন্ন</option>
+            <option value="ফাইবার কেবল ছিঁড়ে গেছে / পোল সমস্যা">ফাইবার কেবল ছিঁড়ে গেছে / পোল সমস্যা</option>
+            <option value="Wi-Fi পাসওয়ার্ড / রাউটার কনফিগারেশন">Wi-Fi পাসওয়ার্ড / রাউটার কনফিগারেশন</option>
+            <option value="BDIX / FTP / গেমিং পিং সমস্যা">BDIX / FTP / গেমিং পিং সমস্যা</option>
+            <option value="লাইন শিফটিং / রিলোকেশন">লাইন শিফটিং / রিলোকেশন</option>
+          </select>
         </div>
         <label for="msg">বিস্তারিত *</label>
-        <textarea id="msg" rows="3" required placeholder="সমস্যা বা বিল সম্পর্কে লিখুন"></textarea>
+        <textarea id="msg" rows="3" required placeholder="সমস্যা বা রিকোয়েস্ট সম্পর্কে লিখুন"></textarea>
         <div class="actions">
           <button type="submit" class="btn btn-primary">ইমেলে পাঠান</button>
           <a id="waBtn" class="btn btn-wa" href="https://wa.me/8801821265004" target="_blank" rel="noopener">WhatsApp</a>
@@ -283,23 +285,33 @@
     </section>
   </main>
 
-  <div class="modal" id="orderModal">
+  <div class="modal" id="sendMoneyModal">
     <div class="modal-card">
-      <h2 style="margin:0 0 10px">প্যাকেজ অর্ডার</h2>
-      <form id="orderForm">
-        <label for="orderPkg">প্যাকেজ</label>
-        <input id="orderPkg" readonly />
-        <label for="orderName">নাম *</label>
-        <input id="orderName" required />
-        <label for="orderPhone">ফোন নম্বর *</label>
-        <input id="orderPhone" required />
-        <label for="orderAddress">ঠিকানা *</label>
-        <input id="orderAddress" required />
-        <div class="actions">
-          <button type="submit" class="btn btn-primary">অর্ডার পাঠান</button>
-          <button type="button" class="btn btn-ghost" onclick="closeOrderModal()">বন্ধ</button>
+      <h2 style="margin:0 0 8px">সেন্ড মানি অপশন</h2>
+      <p id="selectedPkgInfo" style="margin:0 0 12px;color:#bbf7d0;font-size:.95rem;"></p>
+
+      <div class="pay-box">
+        <div class="pay-title" style="color:#ff66a8">বিকাশ পার্সোনাল (Send Money)</div>
+        <div class="pay-num" id="bkashNumText">01821265004</div>
+        <div class="actions" style="margin-top:8px">
+          <button type="button" class="btn btn-bkash" onclick="copyAndOpen('bkash')">বিকাশ নম্বর কপি / অ্যাপ</button>
         </div>
-      </form>
+      </div>
+
+      <div class="pay-box">
+        <div class="pay-title" style="color:#ffb35c">নগদ পার্সোনাল (Send Money)</div>
+        <div class="pay-num" id="nagadNumText">01335351980</div>
+        <div class="actions" style="margin-top:8px">
+          <button type="button" class="btn btn-nagad" onclick="copyAndOpen('nagad')">নগদ নম্বর কপি / অ্যাপ</button>
+        </div>
+      </div>
+
+      <div class="copy-note" id="copyStatus"></div>
+
+      <div class="actions">
+        <a id="payWaBtn" class="btn btn-wa" href="https://wa.me/8801821265004" target="_blank" rel="noopener">WhatsApp-এ TxID পাঠান</a>
+        <button type="button" class="btn btn-ghost" onclick="closeSendMoneyModal()">বন্ধ</button>
+      </div>
     </div>
   </div>
 
@@ -307,26 +319,46 @@
     const EMAIL = "flonline97@gmail.com";
     const ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
     const WA_NUM = "8801821265004";
+    const BKASH_PERSONAL = "01821265004";
+    const NAGAD_PERSONAL = "01335351980";
 
-    function openOrderModal(pkg) {
-      document.getElementById("orderPkg").value = pkg;
-      document.getElementById("pkgSelect").value = pkg;
-      updateWA();
-      document.getElementById("orderModal").classList.add("open");
+    let currentPkg = "";
+    let currentAmount = 0;
+
+    function openSendMoneyModal(pkgName, amount) {
+      currentPkg = pkgName;
+      currentAmount = amount;
+      document.getElementById("selectedPkgInfo").textContent = `${pkgName} — ৳${amount} / month (Send Money)`;
+      document.getElementById("copyStatus").textContent = "";
+      const waText = encodeURIComponent(`মুক্তাগাছা অনলাইন — সেন্ড মানি কনফার্মেশন\nপ্যাকেজ: ${pkgName}\nপরিমাণ: ৳${amount}\nTxID: `);
+      document.getElementById("payWaBtn").href = `https://wa.me/${WA_NUM}?text=${waText}`;
+      document.getElementById("sendMoneyModal").classList.add("open");
     }
-    function closeOrderModal() {
-      document.getElementById("orderModal").classList.remove("open");
+
+    function closeSendMoneyModal() {
+      document.getElementById("sendMoneyModal").classList.remove("open");
+    }
+
+    async function copyAndOpen(provider) {
+      const number = provider === "bkash" ? BKASH_PERSONAL : NAGAD_PERSONAL;
+      const label = provider === "bkash" ? "বিকাশ পার্সোনাল" : "নগদ পার্সোনাল";
+      try {
+        await navigator.clipboard.writeText(number);
+        document.getElementById("copyStatus").textContent = `${label} নম্বর (${number}) কপি হয়েছে। ৳${currentAmount} সেন্ড মানি করুন।`;
+      } catch {
+        document.getElementById("copyStatus").textContent = `নম্বর: ${number} — ৳${currentAmount} সেন্ড মানি করুন।`;
+      }
+      window.location.href = provider === "bkash" ? "bkash://" : "nagad://";
     }
 
     function getSummary() {
       return [
-        "মুক্তাগাছা অনলাইন",
+        "মুক্তাগাছা অনলাইন — অভিযোগ ও সাপোর্ট",
         "নাম: " + (document.getElementById("name").value.trim() || "-"),
         "ফোন: " + (document.getElementById("phone").value.trim() || "-"),
         "বিল/আইডি: " + (document.getElementById("bill").value.trim() || "-"),
         "ঠিকানা: " + (document.getElementById("address").value.trim() || "-"),
-        "প্যাকেজ: " + document.getElementById("pkgSelect").value,
-        "অভিযোগ: " + document.getElementById("issue").value,
+        "অভিযোগ/রিকোয়েস্ট: " + document.getElementById("issue").value,
         "বিস্তারিত: " + (document.getElementById("msg").value.trim() || "-")
       ].join("\n");
     }
@@ -334,53 +366,6 @@
     function updateWA() {
       document.getElementById("waBtn").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(getSummary());
     }
-    ["name", "phone", "bill", "address", "pkgSelect", "issue", "msg"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateWA);
-      document.getElementById(id).addEventListener("change", updateWA);
-    });
-    updateWA();
 
-    async function sendMail(subject, message) {
-      if (ACCESS_KEY && !ACCESS_KEY.includes("YOUR_")) {
-        try {
-          const r = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ access_key: ACCESS_KEY, subject, replyto: EMAIL, message })
-          });
-          const d = await r.json();
-          if (d.success) return true;
-        } catch {}
-      }
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
-      return false;
-    }
-
-    document.getElementById("supportForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      updateWA();
-      const status = document.getElementById("formStatus");
-      status.textContent = "পাঠানো হচ্ছে...";
-      const ok = await sendMail("মুক্তাগাছা অনলাইন — " + document.getElementById("issue").value, getSummary());
-      status.textContent = ok ? "ইমেলে পাঠানো হয়েছে।" : "ইমেইল অ্যাপ খোলা হয়েছে।";
-      if (ok) { this.reset(); updateWA(); }
-    });
-
-    document.getElementById("orderForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const pkg = document.getElementById("orderPkg").value;
-      const msg = [
-        "মুক্তাগাছা অনলাইন অর্ডার",
-        "প্যাকেজ: " + pkg,
-        "নাম: " + document.getElementById("orderName").value.trim(),
-        "ফোন: " + document.getElementById("orderPhone").value.trim(),
-        "ঠিকানা: " + document.getElementById("orderAddress").value.trim()
-      ].join("\n");
-      const ok = await sendMail("অর্ডার — " + pkg, msg);
-      document.getElementById("formStatus").textContent = ok ? "অর্ডার ইমেলে পাঠানো হয়েছে।" : "ইমেইল অ্যাপ খোলা হয়েছে।";
-      closeOrderModal();
-      if (ok) this.reset();
-    });
-  </script>
-</body>
-</html>
+    ["name", "phone", "bill", "address", "issue", "msg"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", update
