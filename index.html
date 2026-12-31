@@ -1,10 +1,9 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>মুক্তাগাছা অনলাইন | মিলিনিয়াম কম্পিউটার এন্ড নেটওয়ার্কিং</title>
-  <meta name="description" content="মুক্তাগাছা অনলাইন — বিল, প্যাকেজ রেট, নতুন সংযোগ, সব ধরনের ইন্টারনেট অভিযোগ ও ২৪/৭ সাপোর্ট (flonline97@gmail.com)।" />
   <style>
     :root {
       --bg1: #094c30;
@@ -24,90 +23,58 @@
       color: var(--text);
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      background: rgba(5, 46, 29, 0.96);
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 14px; background: rgba(5, 46, 29, 0.96);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo {
       width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
-      background: #16a34a; display: grid; place-items: center;
-      font-weight: 800; color: #fff; font-size: .88rem;
+      background: #16a34a; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: .88rem;
     }
     .brand-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: .75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .call-top {
-      background: var(--accent); color: var(--accent-dark);
-      text-decoration: none; padding: 8px 12px; border-radius: 999px;
-      font-weight: 700; font-size: .85rem; white-space: nowrap; flex-shrink: 0;
+      background: var(--accent); color: var(--accent-dark); text-decoration: none;
+      padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: .85rem; white-space: nowrap;
     }
-    main { max-width: 860px; margin: 0 auto; padding: 22px 16px 96px; }
+    main { max-width: 960px; margin: 0 auto; padding: 22px 16px 60px; }
     .hero { text-align: center; margin-bottom: 20px; }
-    .badge {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      background: var(--card); font-size: .88rem; margin-bottom: 12px;
-    }
-    h1 { margin: 0 0 10px; font-size: 1.8rem; line-height: 1.25; }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; }
     h1 span { color: #4ade80; }
-    p.lead { margin: 0 auto 14px; max-width: 660px; color: var(--muted); line-height: 1.6; }
-    .contact-strip {
-      display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center;
-      font-size: .88rem; color: #dcfce7; background: var(--card);
-      padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14);
-    }
-    .contact-strip a { color: #4ade80; text-decoration: none; font-weight: 600; }
-    .quick-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
-    .chip {
-      background: var(--card); color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px; padding: 7px 12px; font-size: .84rem; cursor: pointer;
-    }
+    p.lead { margin: 0; color: var(--muted); font-size: .95rem; }
     .card {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
+      background: var(--card); border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px; padding: 20px; margin-bottom: 18px;
     }
-    h2 { margin: 0 0 12px; font-size: 1.25rem; color: #4ade80; }
-    .packages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
+    h2 { margin: 0 0 14px; font-size: 1.2rem; color: #4ade80; }
+    .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .pkg {
-      background: rgba(5, 46, 29, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: rgba(5, 46, 29, 0.62); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .pkg h3 { margin: 0 0 4px; color: #4ade80; font-size: 1.06rem; }
-    .price { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
-    .pkg p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+    .pkg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pkg h3 { margin: 0; color: #4ade80; font-size: 1.05rem; }
+    .tag {
+      background: rgba(74, 222, 128, 0.18); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.4);
+      padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 700;
+    }
+    .speed-sub { color: var(--muted); font-size: .84rem; margin-top: 8px; }
+    .speed { font-size: 1.6rem; font-weight: 800; color: #fff; }
+    .price { font-size: 1.12rem; font-weight: 800; color: #4ade80; margin: 4px 0 10px; }
+    .features { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; font-size: .88rem; color: #dcfce7; }
+    .features li::before { content: "✓ "; color: #4ade80; font-weight: 700; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    label { display: block; margin: 10px 0 5px; font-size: .92rem; color: var(--muted); }
+    label { display: block; margin: 10px 0 5px; font-size: .9rem; color: var(--muted); }
     input, select, textarea {
       width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(5, 46, 29, 0.9); color: #fff; font-size: .96rem;
+      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(5, 46, 29, 0.9); color: #fff; font-size: .96rem;
     }
     .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 16px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 100%; padding: 12px 16px; border-radius: 12px;
-      font-weight: 700; font-size: .96rem; text-decoration: none;
-      border: 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; width: 100%;
+      padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: .96rem; text-decoration: none; border: 0; cursor: pointer;
     }
     .btn-primary { background: var(--accent); color: var(--accent-dark); }
     .btn-wa { background: var(--wa); color: #052e16; }
@@ -115,13 +82,7 @@
     #formStatus { margin-top: 12px; font-size: .95rem; font-weight: 600; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal.open { display: flex; }
-    .modal-card { width: 100%; max-width: 460px; background: #073b25; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 20px; }
-    .wa-float {
-      position: fixed; right: 18px; bottom: 18px; width: 58px; height: 58px;
-      border-radius: 50%; background: var(--wa); color: #052e16;
-      display: grid; place-items: center; text-decoration: none; font-weight: 800;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    }
+    .modal-card { width: 100%; max-width: 440px; background: #073b25; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 20px; }
   </style>
 </head>
 <body>
@@ -133,382 +94,293 @@
         <div class="brand-sub">মিলিনিয়াম কম্পিউটার এন্ড নেটওয়ার্কিং</div>
       </div>
     </div>
-    <a class="call-top" href="tel:01821265004">কল: 01821265004</a>
+    <a class="call-top" href="tel:01821265004">01821265004</a>
   </header>
 
   <main>
     <section class="hero">
-      <div class="badge">শ্রীপুর মাইজহাটি / শ্রীপুর বাজার, মুক্তাগাছা, ময়মনসিংহ</div>
-      <h1>মুক্তাগাছা অনলাইন — <span>সব প্যাকেজ রেট ও অভিযোগ সেন্টার</span></h1>
-      <p class="lead">বিল, সব প্যাকেজ, নতুন সংযোগ ও সব ধরনের ইন্টারনেট অভিযোগ সরাসরি <strong>flonline97@gmail.com</strong> ইমেলে পাঠান।</p>
-      <div class="contact-strip">
-        <span>ইমেইল: <a href="mailto:flonline97@gmail.com">flonline97@gmail.com</a></span>
-        <span>•</span>
-        <span>হেল্পলাইন: <a href="tel:01821265004">01821265004</a></span>
-      </div>
-      <div class="quick-chips">
-        <button type="button" class="chip" onclick="presetRequest('বিল পেমেন্ট ও বকেয়া যাচাই', 'স্টার্টার প্যাকেজ — ৳৫০০/মাস')">বিল যাচাই</button>
-        <button type="button" class="chip" onclick="presetRequest('ইন্টারনেট লাইন ডাউন / সংযোগ বিচ্ছিন্ন', 'হোম প্রো — ৳৮০০/মাস')">লাইন ডাউন</button>
-        <button type="button" class="chip" onclick="presetRequest('স্লো স্পিড / বাফারিং সমস্যা', 'গেমিং ও স্ট্রিমিং — ৳১,২০০/মাস')">স্লো স্পিড</button>
-        <button type="button" class="chip" onclick="presetRequest('ONU / রাউটার লাল বাতি বা পাওয়ার সমস্যা', 'ফ্যামিলি ফাইবার — ৳১,০০০/মাস')">ONU / রাউটার</button>
-        <button type="button" class="chip" onclick="presetRequest('নতুন ইন্টারনেট সংযোগের আবেদন', 'হাই-স্পিড ফাইবার (100 Mbps) — ৳১,৫০০/মাস')">নতুন সংযোগ</button>
-      </div>
+      <h1>মুক্তাগাছা অনলাইন — <span>FTTH প্যাকেজ</span></h1>
+      <p class="lead">ইমেইল: flonline97@gmail.com • শ্রীপুর মাইজহাটি, মুক্তাগাছা, ময়মনসিংহ</p>
     </section>
 
-    <section class="card" id="packages">
-      <h2>সকল প্যাকেজ ও মাসিক রেট</h2>
+    <section class="card">
+      <h2>প্যাকেজসমূহ</h2>
       <div class="packages-grid">
         <div class="pkg">
           <div>
-            <h3>স্টার্টার প্যাকেজ</h3>
-            <div class="price">৳৫০০ / মাস</div>
-            <p>দৈনন্দিন ব্রাউজিং, মেসেজিং ও সোশ্যাল মিডিয়ার জন্য সাশ্রয়ী সংযোগ।</p>
+            <div class="pkg-top"><h3>MINI PACK</h3></div>
+            <div class="speed-sub">Up to</div>
+            <div class="speed">26 Mbps</div>
+            <div class="price">৳525 / month</div>
+            <ul class="features">
+              <li>Fiber-to-the-Home (FTTH)</li>
+              <li>Unlimited Data</li>
+              <li>On-site Support: 10 AM - 8 PM</li>
+              <li>Contention Ratio: 1:8</li>
+              <li>24/7 Customer Support</li>
+            </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('স্টার্টার প্যাকেজ — ৳৫০০/মাস')">অর্ডার করুন</button>
+          <button class="btn btn-primary" type="button" onclick="openOrderModal('MINI PACK (26 Mbps - ৳525/month)')">Get Now</button>
         </div>
+
         <div class="pkg">
           <div>
-            <h3>হোম প্রো</h3>
-            <div class="price">৳৮০০ / মাস</div>
-            <p>HD স্ট্রিমিং, অনলাইন ক্লাস ও নিরবচ্ছিন্ন BDIX/FTP স্পিড।</p>
+            <div class="pkg-top"><h3>STUDENT EXPRESS</h3></div>
+            <div class="speed-sub">Up to</div>
+            <div class="speed">41 Mbps</div>
+            <div class="price">৳630 / month</div>
+            <ul class="features">
+              <li>Fiber-to-the-Home (FTTH)</li>
+              <li>Unlimited Data</li>
+              <li>Optimized Content Delivery</li>
+              <li>BDIX, NIX &amp; FTP - 100 Mbps</li>
+              <li>On-site Support: 10 AM - 8 PM</li>
+              <li>Contention Ratio: 1:8</li>
+              <li>IPv6 Available</li>
+              <li>24/7 Customer Support</li>
+            </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('হোম প্রো — ৳৮০০/মাস')">অর্ডার করুন</button>
+          <button class="btn btn-primary" type="button" onclick="openOrderModal('STUDENT EXPRESS (41 Mbps - ৳630/month)')">Get Now</button>
         </div>
+
         <div class="pkg">
           <div>
-            <h3>ফ্যামিলি ফাইবার</h3>
-            <div class="price">৳১,০০০ / মাস</div>
-            <p>একাধিক মোবাইল, স্মার্ট টিভি ও ল্যাপটপের জন্য স্থিতিশীল FTTH লাইন।</p>
+            <div class="pkg-top"><h3>FAMILY TIME</h3></div>
+            <div class="speed-sub">Up to</div>
+            <div class="speed">61 Mbps</div>
+            <div class="price">৳840 / month</div>
+            <ul class="features">
+              <li>Fiber-to-the-Home (FTTH)</li>
+              <li>Unlimited Data</li>
+              <li>Optimized Content Delivery</li>
+              <li>BDIX, NIX &amp; FTP - 100 Mbps</li>
+              <li>On-site Support: 10 AM - 8 PM</li>
+              <li>Contention Ratio: 1:8</li>
+              <li>IPv6 Available</li>
+              <li>24/7 Customer Support</li>
+            </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('ফ্যামিলি ফাইবার — ৳১,০০০/মাস')">অর্ডার করুন</button>
+          <button class="btn btn-primary" type="button" onclick="openOrderModal('FAMILY TIME (61 Mbps - ৳840/month)')">Get Now</button>
         </div>
+
         <div class="pkg">
           <div>
-            <h3>গেমিং ও স্ট্রিমিং</h3>
-            <div class="price">৳১,২০০ / মাস</div>
-            <p>কম পিং, মসৃণ লাইভ স্ট্রিমিং ও দ্রুত ডাউনলোড অভিজ্ঞতা।</p>
+            <div class="pkg-top"><h3>SPEED MASTER</h3></div>
+            <div class="speed-sub">Up to</div>
+            <div class="speed">101 Mbps</div>
+            <div class="price">৳1,050 / month</div>
+            <ul class="features">
+              <li>Fiber-to-the-Home (FTTH)</li>
+              <li>Unlimited Data</li>
+              <li>Optimized Content Delivery</li>
+              <li>BDIX, NIX &amp; FTP - 100 Mbps</li>
+              <li>On-site Support: 10 AM - 8 PM</li>
+              <li>Contention Ratio: 1:8</li>
+              <li>IPv6 Available</li>
+              <li>24/7 Customer Support</li>
+            </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('গেমিং ও স্ট্রিমিং — ৳১,২০০/মাস')">অর্ডার করুন</button>
+          <button class="btn btn-primary" type="button" onclick="openOrderModal('SPEED MASTER (101 Mbps - ৳1,050/month)')">Get Now</button>
         </div>
+
         <div class="pkg">
           <div>
-            <h3>হাই-স্পিড ফাইবার (100 Mbps)</h3>
-            <div class="price">৳১,৫০০ / মাস</div>
-            <p>হেভি ইউজার, বড় ফাইল ট্রান্সফার ও লোকাল সার্ভারের জন্য ফুল স্পিড।</p>
+            <div class="pkg-top"><h3>POWER PLAY</h3><span class="tag">Advanced</span></div>
+            <div class="speed-sub">Up to</div>
+            <div class="speed">141 Mbps</div>
+            <div class="price">৳1,575 / month</div>
+            <ul class="features">
+              <li>Fiber-to-the-Home (FTTH)</li>
+              <li>Unlimited Data</li>
+              <li>Optimized Content Delivery</li>
+              <li>BDIX, NIX &amp; FTP - 100 Mbps</li>
+              <li>On-site Support: 10 AM - 8 PM</li>
+              <li>Contention Ratio: 1:8</li>
+              <li>IPv6 Available</li>
+              <li>24/7 Customer Support</li>
+            </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('হাই-স্পিড ফাইবার (100 Mbps) — ৳১,৫০০/মাস')">অর্ডার করুন</button>
+          <button class="btn btn-primary" type="button" onclick="openOrderModal('POWER PLAY (141 Mbps - ৳1,575/month)')">Get Now</button>
         </div>
+
         <div class="pkg">
           <div>
-            <h3>কর্পোরেট / বিজনেস লাইন</h3>
-            <div class="price">৳২,৫০০ / মাস</div>
-            <p>অফিস, দোকান, ব্যাংক বা প্রতিষ্ঠানের জন্য প্রায়োরিটি সাপোর্ট।</p>
+            <div class="pkg-top"><h3>BUSINESS PRO</h3><span class="tag">Advanced</span></div>
+            <div class="speed-sub">Up to</div>
+            <div class="speed">201 Mbps</div>
+            <div class="price">৳2,100 / month</div>
+            <ul class="features">
+              <li>Fiber-to-the-Home (FTTH)</li>
+              <li>Unlimited Data</li>
+              <li>Optimized Content Delivery</li>
+              <li>BDIX, NIX &amp; FTP - 100 Mbps</li>
+              <li>On-site Support: 10 AM - 8 PM</li>
+              <li>Contention Ratio: 1:8</li>
+              <li>IPv6 Available</li>
+              <li>24/7 Customer Support</li>
+            </ul>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('কর্পোরেট / বিজনেস লাইন — ৳২,৫০০/মাস')">অর্ডার করুন</button>
-        </div>
-        <div class="pkg">
-          <div>
-            <h3>স্মার্ট আইপি / ডেডিকেটেড</h3>
-            <div class="price">৳৪,০০০ / মাস</div>
-            <p>রিমোট অ্যাক্সেস, CCTV মনিটরিং ও বিশেষ নেটওয়ার্ক চাহিদার জন্য।</p>
-          </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('স্মার্ট আইপি / ডেডিকেটেড — ৳৪,০০০/মাস')">অর্ডার করুন</button>
-        </div>
-        <div class="pkg">
-          <div>
-            <h3>প্যাকেজ পরিবর্তন / আপগ্রেড</h3>
-            <div class="price">রেট অনুযায়ী</div>
-            <p>বিদ্যমান সংযোগের স্পিড বাড়ানো বা কমানোর আবেদন।</p>
-          </div>
-          <button class="btn btn-primary" type="button" onclick="openOrderModal('প্যাকেজ পরিবর্তন / আপগ্রেড')">অর্ডার করুন</button>
+          <button class="btn btn-primary" type="button" onclick="openOrderModal('BUSINESS PRO (201 Mbps - ৳2,100/month)')">Get Now</button>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2>বিল, প্যাকেজ, অভিযোগ ও সাপোর্ট ফর্ম (ইমেইল: flonline97@gmail.com)</h2>
-      <form id="muktagachaForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
-        <input type="hidden" name="to" value="flonline97@gmail.com" />
-
+      <h2>বিল, অভিযোগ ও সাপোর্ট ফর্ম</h2>
+      <form id="supportForm">
         <div class="grid-2">
           <div>
-            <label for="customerName">নাম *</label>
-            <input id="customerName" name="name" required placeholder="আপনার পূর্ণ নাম" />
+            <label for="name">নাম *</label>
+            <input id="name" required placeholder="আপনার নাম" />
           </div>
           <div>
-            <label for="phoneNumber">ফোন নম্বর / WhatsApp *</label>
-            <input id="phoneNumber" name="phone" required placeholder="01XXXXXXXXX" />
+            <label for="phone">ফোন নম্বর *</label>
+            <input id="phone" required placeholder="01XXXXXXXXX" />
           </div>
         </div>
-
         <div class="grid-2">
           <div>
-            <label for="customerEmail">গ্রাহকের ইমেইল (ঐচ্ছিক)</label>
-            <input id="customerEmail" name="email" type="email" placeholder="example@mail.com" />
+            <label for="bill">বিল / ইউজার আইডি</label>
+            <input id="bill" placeholder="যেমন: ms001" />
           </div>
           <div>
-            <label for="recipientEmail">অভিযোগ যাবে যে ইমেলে *</label>
-            <input id="recipientEmail" name="recipient_email" type="email" value="flonline97@gmail.com" readonly />
+            <label for="address">ঠিকানা *</label>
+            <input id="address" required placeholder="শ্রীপুর / মুক্তাগাছা" />
           </div>
         </div>
-
         <div class="grid-2">
           <div>
-            <label for="address">ঠিকানা (এলাকা, ওয়ার্ড/বাড়ি) *</label>
-            <input id="address" name="address" required placeholder="শ্রীপুর বাজার / মুক্তাগাছা ঠিকানা" />
-          </div>
-          <div>
-            <label for="billInfo">বিল / ইউজার আইডি / বকেয়ার তথ্য</label>
-            <input id="billInfo" name="bill_info" placeholder="যেমন: ms001, চলতি মাসের বিল বা বকেয়া" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="packageSelect">প্যাকেজ ও রেট নির্বাচন *</label>
-            <select id="packageSelect" name="package">
-              <option value="স্টার্টার প্যাকেজ — ৳৫০০/মাস">স্টার্টার প্যাকেজ — ৳৫০০/মাস</option>
-              <option value="হোম প্রো — ৳৮০০/মাস">হোম প্রো — ৳৮০০/মাস</option>
-              <option value="ফ্যামিলি ফাইবার — ৳১,০০০/মাস">ফ্যামিলি ফাইবার — ৳১,০০০/মাস</option>
-              <option value="গেমিং ও স্ট্রিমিং — ৳১,২০০/মাস">গেমিং ও স্ট্রিমিং — ৳১,২০০/মাস</option>
-              <option value="হাই-স্পিড ফাইবার (100 Mbps) — ৳১,৫০০/মাস">হাই-স্পিড ফাইবার (100 Mbps) — ৳১,৫০০/মাস</option>
-              <option value="কর্পোরেট / বিজনেস লাইন — ৳২,৫০০/মাস">কর্পোরেট / বিজনেস লাইন — ৳২,৫০০/মাস</option>
-              <option value="স্মার্ট আইপি / ডেডিকেটেড — ৳৪,০০০/মাস">স্মার্ট আইপি / ডেডিকেটেড — ৳৪,০০০/মাস</option>
-              <option value="প্যাকেজ পরিবর্তন / আপগ্রেড">প্যাকেজ পরিবর্তন / আপগ্রেড</option>
+            <label for="pkgSelect">প্যাকেজ</label>
+            <select id="pkgSelect">
+              <option value="MINI PACK (26 Mbps - ৳525/month)">MINI PACK — ৳525/month</option>
+              <option value="STUDENT EXPRESS (41 Mbps - ৳630/month)">STUDENT EXPRESS — ৳630/month</option>
+              <option value="FAMILY TIME (61 Mbps - ৳840/month)">FAMILY TIME — ৳840/month</option>
+              <option value="SPEED MASTER (101 Mbps - ৳1,050/month)">SPEED MASTER — ৳1,050/month</option>
+              <option value="POWER PLAY (141 Mbps - ৳1,575/month)">POWER PLAY — ৳1,575/month</option>
+              <option value="BUSINESS PRO (201 Mbps - ৳2,100/month)">BUSINESS PRO — ৳2,100/month</option>
             </select>
           </div>
           <div>
-            <label for="issueType">অভিযোগ / রিকোয়েস্টের ধরন *</label>
-            <select id="issueType" name="issue_type">
-              <option value="ইন্টারনেট লাইন ডাউন / সংযোগ বিচ্ছিন্ন">ইন্টারনেট লাইন ডাউন / সংযোগ বিচ্ছিন্ন</option>
-              <option value="স্লো স্পিড / বাফারিং সমস্যা">স্লো স্পিড / বাফারিং সমস্যা</option>
-              <option value="ONU / রাউটার লাল বাতি বা পাওয়ার সমস্যা">ONU / রাউটার লাল বাতি বা পাওয়ার সমস্যা</option>
-              <option value="ফাইবার কেবল ছিঁড়ে গেছে / পোল সমস্যা">ফাইবার কেবল ছিঁড়ে গেছে / পোল সমস্যা</option>
-              <option value="বিল পেমেন্ট ও বকেয়া যাচাই">বিল পেমেন্ট ও বকেয়া যাচাই</option>
-              <option value="নতুন ইন্টারনেট সংযোগের আবেদন">নতুন ইন্টারনেট সংযোগের আবেদন</option>
-              <option value="প্যাকেজ আপগ্রেড / ডাউনগ্রেড">প্যাকেজ আপগ্রেড / ডাউনগ্রেড</option>
-              <option value="লাইন শিফটিং / রিলোকেশন">লাইন শিফটিং / রিলোকেশন</option>
-              <option value="Wi-Fi পাসওয়ার্ড বা রাউটার কনফিগারেশন">Wi-Fi পাসওয়ার্ড বা রাউটার কনফিগারেশন</option>
-              <option value="BDIX / FTP / গেমিং পিং / IP সমস্যা">BDIX / FTP / গেমিং পিং / IP সমস্যা</option>
-              <option value="অন্যান্য সাপোর্ট বার্তা">অন্যান্য সাপোর্ট বার্তা</option>
+            <label for="issue">অভিযোগ / রিকোয়েস্ট</label>
+            <select id="issue">
+              <option value="লাইন ডাউন">লাইন ডাউন</option>
+              <option value="স্লো স্পিড">স্লো স্পিড</option>
+              <option value="ONU / রাউটার সমস্যা">ONU / রাউটার সমস্যা</option>
+              <option value="বিল / বকেয়া">বিল / বকেয়া</option>
+              <option value="নতুন সংযোগ">নতুন সংযোগ</option>
+              <option value="প্যাকেজ পরিবর্তন">প্যাকেজ পরিবর্তন</option>
             </select>
           </div>
         </div>
-
-        <label for="supportMessage">সাপোর্ট বার্তা / অভিযোগের বিস্তারিত *</label>
-        <textarea id="supportMessage" name="message" rows="4" required placeholder="সমস্যা, বিল বা সংযোগ সম্পর্কে বিস্তারিত লিখুন..."></textarea>
-
+        <label for="msg">বিস্তারিত *</label>
+        <textarea id="msg" rows="3" required placeholder="সমস্যা বা বিল সম্পর্কে লিখুন"></textarea>
         <div class="actions">
-          <button type="submit" class="btn btn-primary">অভিযোগ পাঠান (সরাসরি ইমেলে)</button>
-          <a id="waSubmitBtn" class="btn btn-wa" href="https://wa.me/8801821265004" target="_blank" rel="noopener">WhatsApp-এ পাঠান (01821265004)</a>
-          <button type="button" class="btn btn-ghost" onclick="resetAll()">রিসেট করুন</button>
+          <button type="submit" class="btn btn-primary">ইমেলে পাঠান</button>
+          <a id="waBtn" class="btn btn-wa" href="https://wa.me/8801821265004" target="_blank" rel="noopener">WhatsApp</a>
         </div>
-
         <div id="formStatus"></div>
       </form>
     </section>
   </main>
 
-  <div class="modal" id="orderModal" aria-hidden="true">
+  <div class="modal" id="orderModal">
     <div class="modal-card">
-      <h2 style="margin:0 0 10px">নতুন সংযোগ / প্যাকেজ অর্ডার</h2>
+      <h2 style="margin:0 0 10px">প্যাকেজ অর্ডার</h2>
       <form id="orderForm">
-        <label for="selectedPackage">প্যাকেজ ও রেট</label>
-        <input id="selectedPackage" readonly />
-        <label for="clientName">নাম *</label>
-        <input id="clientName" required placeholder="আপনার নাম" />
-        <label for="clientPhone">মোবাইল নম্বর *</label>
-        <input id="clientPhone" required placeholder="01XXXXXXXXX" />
-        <label for="clientAddress">ঠিকানা *</label>
-        <input id="clientAddress" required placeholder="শ্রীপুর / মুক্তাগাছা ঠিকানা" />
-        <label for="clientBill">বিল / রেফারেন্স আইডি (ঐচ্ছিক)</label>
-        <input id="clientBill" placeholder="যেমন: নতুন সংযোগ বা ms001" />
-        <label for="clientNote">নোট (ঐচ্ছিক)</label>
-        <input id="clientNote" placeholder="অতিরিক্ত তথ্য" />
-        <div style="margin-top:14px;display:grid;gap:8px">
-          <button class="btn btn-primary" type="submit">অর্ডার ইমেলে পাঠান</button>
-          <a class="btn btn-wa" id="modalWaBtn" href="https://wa.me/8801821265004" target="_blank" rel="noopener">WhatsApp-এ অর্ডার পাঠান</a>
-          <button class="btn btn-ghost" type="button" onclick="closeOrderModal()">বন্ধ করুন</button>
+        <label for="orderPkg">প্যাকেজ</label>
+        <input id="orderPkg" readonly />
+        <label for="orderName">নাম *</label>
+        <input id="orderName" required />
+        <label for="orderPhone">ফোন নম্বর *</label>
+        <input id="orderPhone" required />
+        <label for="orderAddress">ঠিকানা *</label>
+        <input id="orderAddress" required />
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">অর্ডার পাঠান</button>
+          <button type="button" class="btn btn-ghost" onclick="closeOrderModal()">বন্ধ</button>
         </div>
       </form>
     </div>
   </div>
 
-  <a class="wa-float" id="waFloatBtn" href="https://wa.me/8801821265004" target="_blank" rel="noopener">WA</a>
-
   <script>
-    const SUPPORT_EMAIL = "flonline97@gmail.com";
-    const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
-    const WHATSAPP_NUMBER = "8801821265004";
+    const EMAIL = "flonline97@gmail.com";
+    const ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+    const WA_NUM = "8801821265004";
 
-    function setStatus(msg, isError = false) {
-      const el = document.getElementById("formStatus");
-      el.textContent = msg;
-      el.style.color = isError ? "#fca5a5" : "#86efac";
-    }
-
-    function openOrderModal(pkgName) {
-      document.getElementById("selectedPackage").value = pkgName;
-      document.getElementById("packageSelect").value = pkgName;
-      updateModalWhatsApp();
+    function openOrderModal(pkg) {
+      document.getElementById("orderPkg").value = pkg;
+      document.getElementById("pkgSelect").value = pkg;
+      updateWA();
       document.getElementById("orderModal").classList.add("open");
     }
-
     function closeOrderModal() {
       document.getElementById("orderModal").classList.remove("open");
     }
 
-    function presetRequest(issue, pkg) {
-      document.getElementById("issueType").value = issue;
-      document.getElementById("packageSelect").value = pkg;
-      updateWhatsAppLink();
-      document.getElementById("customerName").focus();
+    function getSummary() {
+      return [
+        "মুক্তাগাছা অনলাইন",
+        "নাম: " + (document.getElementById("name").value.trim() || "-"),
+        "ফোন: " + (document.getElementById("phone").value.trim() || "-"),
+        "বিল/আইডি: " + (document.getElementById("bill").value.trim() || "-"),
+        "ঠিকানা: " + (document.getElementById("address").value.trim() || "-"),
+        "প্যাকেজ: " + document.getElementById("pkgSelect").value,
+        "অভিযোগ: " + document.getElementById("issue").value,
+        "বিস্তারিত: " + (document.getElementById("msg").value.trim() || "-")
+      ].join("\n");
     }
 
-    function buildSummary() {
-      const name = document.getElementById("customerName").value.trim() || "উল্লেখ নেই";
-      const phone = document.getElementById("phoneNumber").value.trim() || "উল্লেখ নেই";
-      const custEmail = document.getElementById("customerEmail").value.trim() || "নেই";
-      const address = document.getElementById("address").value.trim() || "উল্লেখ নেই";
-      const bill = document.getElementById("billInfo").value.trim() || "নেই";
-      const pkg = document.getElementById("packageSelect").value;
-      const issue = document.getElementById("issueType").value;
-      const msg = document.getElementById("supportMessage").value.trim() || "নেই";
-
-      return (
-        `মুক্তাগাছা অনলাইন (মিলিনিয়াম কম্পিউটার এন্ড নেটওয়ার্কিং)\n` +
-        `ইমেইল: ${SUPPORT_EMAIL}\n` +
-        `ধরন: ${issue}\n` +
-        `প্যাকেজ ও রেট: ${pkg}\n` +
-        `বিল/আইডি: ${bill}\n` +
-        `নাম: ${name}\n` +
-        `ফোন: ${phone}\n` +
-        `গ্রাহকের ইমেইল: ${custEmail}\n` +
-        `ঠিকানা: ${address}\n` +
-        `বার্তা: ${msg}`
-      );
+    function updateWA() {
+      document.getElementById("waBtn").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(getSummary());
     }
-
-    function updateWhatsAppLink() {
-      const encoded = encodeURIComponent(buildSummary());
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
-      document.getElementById("waSubmitBtn").href = url;
-      document.getElementById("waFloatBtn").href = url;
-    }
-
-    function updateModalWhatsApp() {
-      const pkg = document.getElementById("selectedPackage").value || "প্যাকেজ";
-      const name = document.getElementById("clientName").value.trim() || "উল্লেখ নেই";
-      const phone = document.getElementById("clientPhone").value.trim() || "উল্লেখ নেই";
-      const address = document.getElementById("clientAddress").value.trim() || "উল্লেখ নেই";
-      const bill = document.getElementById("clientBill").value.trim() || "নেই";
-      const note = document.getElementById("clientNote").value.trim() || "নেই";
-      const text = encodeURIComponent(
-        `মুক্তাগাছা অনলাইন — প্যাকেজ অর্ডার\n` +
-        `প্যাকেজ ও রেট: ${pkg}\n` +
-        `নাম: ${name}\n` +
-        `ফোন: ${phone}\n` +
-        `ঠিকানা: ${address}\n` +
-        `বিল/আইডি: ${bill}\n` +
-        `নোট: ${note}`
-      );
-      document.getElementById("modalWaBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-    }
-
-    ["customerName", "phoneNumber", "customerEmail", "address", "billInfo", "packageSelect", "issueType", "supportMessage"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateWhatsAppLink);
-      document.getElementById(id).addEventListener("change", updateWhatsAppLink);
+    ["name", "phone", "bill", "address", "pkgSelect", "issue", "msg"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateWA);
+      document.getElementById(id).addEventListener("change", updateWA);
     });
-    ["clientName", "clientPhone", "clientAddress", "clientBill", "clientNote"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateModalWhatsApp);
-    });
-    updateWhatsAppLink();
+    updateWA();
 
-    function resetAll() {
-      document.getElementById("muktagachaForm").reset();
-      document.getElementById("recipientEmail").value = SUPPORT_EMAIL;
-      setStatus("");
-      updateWhatsAppLink();
-    }
-
-    function openMailFallback(subject, body) {
-      const mailtoUrl = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoUrl;
-    }
-
-    async function sendToWeb3Forms(subject, fromName, phone, replyTo, message) {
-      if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("YOUR_")) {
-        return { ok: false, reason: "key_missing" };
+    async function sendMail(subject, message) {
+      if (ACCESS_KEY && !ACCESS_KEY.includes("YOUR_")) {
+        try {
+          const r = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ access_key: ACCESS_KEY, subject, replyto: EMAIL, message })
+          });
+          const d = await r.json();
+          if (d.success) return true;
+        } catch {}
       }
-      try {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject,
-            from_name: fromName,
-            replyto: replyTo || SUPPORT_EMAIL,
-            phone,
-            message
-          })
-        });
-        const data = await res.json();
-        return { ok: Boolean(data.success), reason: data.message || "failed" };
-      } catch {
-        return { ok: false, reason: "network" };
-      }
+      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
+      return false;
     }
 
-    document.getElementById("muktagachaForm").addEventListener("submit", async function (e) {
+    document.getElementById("supportForm").addEventListener("submit", async function (e) {
       e.preventDefault();
-      updateWhatsAppLink();
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("phoneNumber").value.trim();
-      const custEmail = document.getElementById("customerEmail").value.trim() || SUPPORT_EMAIL;
-      const issue = document.getElementById("issueType").value;
-      const pkg = document.getElementById("packageSelect").value;
-      const subject = `মুক্তাগাছা অনলাইন | ${issue} (${pkg})`;
-      const summary = buildSummary();
-
-      setStatus("ইমেলে পাঠানো হচ্ছে...");
-      const result = await sendToWeb3Forms(subject, name, phone, custEmail, summary);
-
-      if (result.ok) {
-        setStatus(`অভিযোগ সরাসরি ${SUPPORT_EMAIL} ইমেলে পৌঁছে গেছে!`);
-        this.reset();
-        document.getElementById("recipientEmail").value = SUPPORT_EMAIL;
-        updateWhatsAppLink();
-      } else {
-        setStatus(`সরাসরি API Key না থাকায় ইমেইল অ্যাপ খোলা হচ্ছে (${SUPPORT_EMAIL})...`, true);
-        openMailFallback(subject, summary);
-      }
+      updateWA();
+      const status = document.getElementById("formStatus");
+      status.textContent = "পাঠানো হচ্ছে...";
+      const ok = await sendMail("মুক্তাগাছা অনলাইন — " + document.getElementById("issue").value, getSummary());
+      status.textContent = ok ? "ইমেলে পাঠানো হয়েছে।" : "ইমেইল অ্যাপ খোলা হয়েছে।";
+      if (ok) { this.reset(); updateWA(); }
     });
 
     document.getElementById("orderForm").addEventListener("submit", async function (e) {
       e.preventDefault();
-      const pkg = document.getElementById("selectedPackage").value;
-      const name = document.getElementById("clientName").value.trim();
-      const phone = document.getElementById("clientPhone").value.trim();
-      const address = document.getElementById("clientAddress").value.trim();
-      const bill = document.getElementById("clientBill").value.trim() || "নেই";
-      const note = document.getElementById("clientNote").value.trim() || "নেই";
-      const subject = `মুক্তাগাছা অনলাইন অর্ডার | ${pkg}`;
-      const msg =
-        `প্যাকেজ ও রেট: ${pkg}\nনাম: ${name}\nফোন: ${phone}\nঠিকানা: ${address}\nবিল/আইডি: ${bill}\nনোট: ${note}`;
-
-      const result = await sendToWeb3Forms(subject, name, phone, SUPPORT_EMAIL, msg);
-
-      if (result.ok) {
-        setStatus(`অর্ডার সরাসরি ${SUPPORT_EMAIL} ইমেলে জমা হয়েছে!`);
-        closeOrderModal();
-        this.reset();
-      } else {
-        updateModalWhatsApp();
-        setStatus(`সরাসরি API Key না থাকায় ইমেইল অ্যাপ খোলা হচ্ছে (${SUPPORT_EMAIL})...`, true);
-        openMailFallback(subject, msg);
-      }
+      const pkg = document.getElementById("orderPkg").value;
+      const msg = [
+        "মুক্তাগাছা অনলাইন অর্ডার",
+        "প্যাকেজ: " + pkg,
+        "নাম: " + document.getElementById("orderName").value.trim(),
+        "ফোন: " + document.getElementById("orderPhone").value.trim(),
+        "ঠিকানা: " + document.getElementById("orderAddress").value.trim()
+      ].join("\n");
+      const ok = await sendMail("অর্ডার — " + pkg, msg);
+      document.getElementById("formStatus").textContent = ok ? "অর্ডার ইমেলে পাঠানো হয়েছে।" : "ইমেইল অ্যাপ খোলা হয়েছে।";
+      closeOrderModal();
+      if (ok) this.reset();
     });
   </script>
 </body>
+</html>
